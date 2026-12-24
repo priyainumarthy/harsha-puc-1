@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsha PU College: header concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root { --blue:#244a86; --gold:#eaaf48; --ink:#1e293b; --line:#e3e7ee; --tint:#f3f6fb; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Rubik,sans-serif; color:var(--ink); }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible { outline:3px solid var(--blue); outline-offset:2px; border-radius:4px; }
+
+.header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
+.bar { max-width:1280px; height:80px; margin:auto; padding:0 32px; display:flex; align-items:center; gap:32px; }
+.logo img { display:block; height:56px; width:auto; }
+.nav { display:flex; align-items:center; gap:4px; margin-left:auto; }
+.nav > a, .group > button { display:flex; align-items:center; gap:6px; height:80px; padding:0 12px; font-size:16px; font-weight:500; white-space:nowrap; border-bottom:3px solid transparent; border-top:3px solid transparent; }
+.nav > a:hover, .group > button:hover, .group > button[aria-expanded=true] { color:var(--blue); border-bottom-color:var(--gold); }
+.chev { width:8px; height:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+.group { position:relative; }
+.panel { display:none; position:absolute; top:80px; left:0; min-width:230px; padding:12px; background:#fff; border:1px solid var(--line); border-radius:0 0 10px 10px; box-shadow:0 12px 28px rgba(30,41,59,.12); }
+.group > button[aria-expanded=true] + .panel { display:flex; gap:12px; }
+.col { min-width:200px; }
+.col p { margin:6px 12px; font-size:14px; color:#5b6779; }
+.col a { display:block; padding:10px 12px; font-size:15px; border-radius:6px; white-space:nowrap; }
+.col a:hover { background:var(--tint); color:var(--blue); }
+.end { left:auto; right:0; }
+.end .col { width:290px; }
+.end .col a { white-space:normal; line-height:1.35; }
+
+.actions { display:flex; align-items:center; gap:20px; }
+.phone { display:flex; align-items:center; gap:8px; font-weight:500; color:var(--blue); white-space:nowrap; }
+.phone svg { width:20px; height:20px; }
+.cta { padding:13px 22px; background:var(--gold); border-radius:6px; font-weight:600; white-space:nowrap; }
+.cta:hover { background:#dd9f33; }
+.menu { display:none; width:44px; height:44px; padding:11px; }
+.menu i { display:block; height:2px; margin:4px 0; background:var(--ink); }
+.nav > a.drawer-cta { display:none; }
+
+.hero { min-height:460px; padding:96px 32px; background:var(--blue); color:#fff; }
+.hero div { max-width:1216px; margin:auto; }
+.hero h1 { max-width:14em; margin:0 0 16px; font-size:clamp(32px,5vw,54px); line-height:1.15; font-weight:600; text-wrap:balance; }
+.hero p { margin:0; font-size:18px; }
+
+@media (max-width:1290px) {
+  .phone span { display:none; }
+}
+@media (max-width:1170px) {
+  .end .col { width:auto; }
+  .phone span { display:inline; }
+  .bar { height:68px; padding:0 16px; gap:12px; }
+  .logo { margin-right:auto; }
+  .logo img { height:46px; }
+  .menu { display:block; }
+  .actions { gap:8px; }
+  .nav { display:none; position:absolute; top:68px; left:0; right:0; padding:8px 16px 20px; background:#fff; border-bottom:1px solid var(--line); max-height:calc(100vh - 68px); overflow:auto; }
+  .nav.open { display:block; }
+  .nav > a, .group > button { width:100%; height:52px; padding:0 4px; justify-content:space-between; border:0; border-bottom:1px solid var(--line); font-size:17px; }
+  .panel { position:static; padding:8px 0; border:0; box-shadow:none; }
+  .group > button[aria-expanded=true] + .panel { display:block; }
+  .panel .col + .col { margin-top:16px; }
+  .nav > a.drawer-cta { display:flex; justify-content:center; margin-top:16px; border:0; border-radius:6px; background:var(--gold); font-weight:600; }
+}
+@media (max-width:600px) {
+  .actions .cta, .phone span { display:none; }
+  .phone { width:44px; height:44px; justify-content:center; }
+  .hero { padding:56px 16px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="bar">
+    <a class="logo" href="https://harshapuc.edu.in/"><img src="https://harshapuc.edu.in/wp-content/uploads/2024/12/PUC-LOGO-scaled.png" alt="Harsha Pre-University College, home"></a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="group">
+        <button aria-expanded="false">About <span class="chev"></span></button>
+        <div class="panel">
+          <div class="col"><p>The college</p>
+            <a href="https://harshapuc.edu.in/about-us/">About Harsha</a>
+            <a href="https://harshapuc.edu.in/college-history/">Our legacy</a>
+            <a href="https://harshapuc.edu.in/visionary-leaders/">Visionary leaders</a>
+            <a href="https://harshapuc.edu.in/key-faculty-members/">Faculty</a>
+          </div>
+          <div class="col"><p>Messages from</p>
+            <a href="https://harshapuc.edu.in/chairmans-message/">Chairman</a>
+            <a href="https://harshapuc.edu.in/vice-chairpersons-message/">Vice-Chairperson</a>
+            <a href="https://harshapuc.edu.in/secretarys-message/">Secretary</a>
+            <a href="https://harshapuc.edu.in/co-secretary-message/">Co-Secretary</a>
+            <a href="https://harshapuc.edu.in/principals-message/">Principal</a>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <button aria-expanded="false">Academics <span class="chev"></span></button>
+        <div class="panel"><div class="col">
+          <a href="https://harshapuc.edu.in/courses-offered/">Courses offered</a>
+          <a href="https://harshapuc.edu.in/curriculum/">Curriculum</a>
+          <a href="https://harshapuc.edu.in/results/">Results</a>
+          <a href="https://harshapuc.edu.in/achievements/">Achievements</a>
+        </div></div>
+      </div>
+      <a href="https://harshapuc.edu.in/admissions/">Admissions</a>
+      <div class="group">
+        <button aria-expanded="false">Campus life <span class="chev"></span></button>
+        <div class="panel"><div class="col">
+          <a href="https://harshapuc.edu.in/infrastructure/">Infrastructure</a>
+          <a href="https://harshapuc.edu.in/gallery/">Gallery</a>
+          <a href="https://harshapuc.edu.in/alumini/">Alumni</a>
+        </div></div>
+      </div>
+      <div class="group">
+        <button aria-expanded="false">Institutions <span class="chev"></span></button>
+        <div class="panel end">
+          <div class="col"><p>Health sciences</p>
+            <a href="https://harshainstitute.edu.in/harsha-college-of-nursing/">Harsha School and College of Nursing</a>
+            <a href="https://harshainstitute.edu.in/victory-college-of-nursing/">Victory College of Nursing</a>
+            <a href="https://harshainstitute.edu.in/harsha-college-of-pharmacy/">Harsha College of Pharmacy</a>
+            <a href="https://harshainstitute.edu.in/harsha-institute-of-physiotherapy/">Harsha Institute of Physiotherapy</a>
+            <a href="https://harshainstitute.edu.in/harsha-institute-of-allied-health-sciences-and-paramedical-sciences/">Harsha Institute of Allied Health Sciences and Paramedical Sciences</a>
+          </div>
+          <div class="col"><p>Technology, management and law</p>
+            <a href="https://harshainstitute.edu.in/harsha-institute-of-technology/">Harsha Institute of Technology</a>
+            <a href="https://harshainstitute.edu.in/harsha-institute-of-management-studies/">Harsha Institute of Management Studies</a>
+            <a href="https://harshainstitute.edu.in/harsha-school-of-law/">Harsha School of Law</a>
+            <a href="https://harshainstitute.edu.in/">All Harsha Institutions</a>
+          </div>
+        </div>
+      </div>
+      <a href="https://harshapuc.edu.in/contact-us/">Contact</a>
+      <a class="drawer-cta" href="https://harshapuc.edu.in/enquiry-form/">Enquire now</a>
+    </nav>
+
+    <div class="actions">
+      <a class="phone" href="tel:+919035087208" aria-label="Call 90350 87208">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <span>90350 87208</span></a>
+      <a class="cta" href="https://harshapuc.edu.in/enquiry-form/">Enquire now</a>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main class="hero"><div>
+  <h1>Top PU College in Bangalore, Shaping Tomorrow's Leaders</h1>
+  <p>Admissions open for 2027-28</p>
+</div></main>
+
+<script>
+const groups = [...document.querySelectorAll('.group > button')];
+const menu = document.querySelector('.menu'), nav = document.getElementById('nav');
+const closeAll = except => groups.forEach(b => b !== except && b.setAttribute('aria-expanded', 'false'));
+const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+groups.forEach(b => b.addEventListener('click', () => {
+  closeAll(b);
+  b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+}));
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('.header')) { closeAll(); setMenu(false); } });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const open = groups.find(b => b.getAttribute('aria-expanded') === 'true');
+  if (open) { closeAll(); open.focus(); }
+  else if (nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+});
+</script>
+</body>
+</html>
